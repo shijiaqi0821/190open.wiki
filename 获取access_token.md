@@ -1,4 +1,3 @@
-Welcome to the 190open wiki!
 access_token是公众号的全局唯一接口调用凭据，公众号调用各接口时都需使用access_token。开发者需要进行妥善保存。access_token的存储至少要保留512个字符空间。access_token的有效期目前为2个小时，需定时刷新，重复获取将导致上次获取的access_token失效。
 
 公众平台的API调用所需的access_token的使用及生成方式说明：
@@ -9,12 +8,7 @@ access_token是公众号的全局唯一接口调用凭据，公众号调用各�
 
 3、access_token的有效时间可能会在未来有调整，所以中控服务器不仅需要内部定时主动刷新，还需要提供被动刷新access_token的接口，这样便于业务服务器在API调用获知access_token已超时的情况下，可以触发access_token的刷新流程。
 
-公众号和小程序均可以使用AppID和AppSecret调用本接口来获取access_token。AppID和AppSecret可在“微信公众平台-开发-基本配置”页中获得（需要已经成为开发者，且帐号没有异常状态）。**调用接口时，请登录“微信公众平台-开发-基本配置”提前将服务器IP地址添加到IP白名单中，点击查看设置方法，否则将无法调用成功。**小程序无需配置IP白名单。
 
 接口调用请求说明
 
 https请求方式: GET https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=APPID&secret=APPSECRET
-
-参数说明
-
-参数	是否必须	说明 grant_type	是	获取access_token填写client_credential appid	是	第三方用户唯一凭证 secret	是	第三方用户唯一凭证密钥，即appsecret
